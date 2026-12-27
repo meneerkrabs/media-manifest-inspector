@@ -3,11 +3,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
-try:
-    from defusedxml.minidom import parseString as _safe_parse
-except ImportError:  # dependency-vrije testlane heeft alleen de stdlib
-    # nosemgrep: python.lang.security.use-defused-xml
-    from xml.dom.minidom import parseString as _safe_parse
+from defusedxml.minidom import parseString as _safe_parse
 
 # ---- hostile-input bounds -------------------------------------------------
 # A real ladder manifest is a few KB of metadata. Anything past these bounds is

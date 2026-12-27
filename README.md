@@ -3,6 +3,7 @@
 Read offered video, audio and subtitle metadata from local DASH and HLS manifests.
 
 ```sh
+python3 -m pip install --require-hashes --only-binary=:all: -r requirements.txt
 python3 -m unittest
 python3 inspect_manifest.py example.m3u8
 ```

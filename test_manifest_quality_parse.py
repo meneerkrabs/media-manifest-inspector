@@ -1,13 +1,23 @@
 """Tests for ``manifest_quality_parse`` -- the pure DASH/HLS offered-rendition parser.
 
-Pure stdlib (minidom + line parsing) -> discovery lane. Synthetic manifests only.
+Synthetic manifests only. XML parsing always requires defusedxml.
 """
 from __future__ import annotations
 
 import unittest
-from xml.dom import minidom
+from defusedxml import minidom
 
 import manifest_quality_parse as m
+
+
+class ParserContract(unittest.TestCase):
+    def test_dependency_is_mandatory(self):
+        import runpy
+        from unittest.mock import patch
+        self.assertIs(m._safe_parse, minidom.parseString)
+        with patch.dict("sys.modules", {"defusedxml.minidom": None}):
+            with self.assertRaises(ImportError):
+                runpy.run_path(m.__file__)
 
 
 _MPD = """<?xml version="1.0"?>

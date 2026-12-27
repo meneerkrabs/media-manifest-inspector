@@ -20,5 +20,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
+      - run: 'python -m pip install --require-hashes --only-binary=:all: -r requirements.txt'
       - run: python -m unittest
       - run: python inspect_manifest.py example.m3u8
